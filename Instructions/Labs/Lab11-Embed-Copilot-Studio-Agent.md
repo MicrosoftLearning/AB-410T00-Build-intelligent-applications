@@ -1,7 +1,7 @@
-﻿---
+---
 lab:
     title: 'Build and evaluate a Copilot Studio agent for Contoso service managers'
-    description: 'Create a Copilot Studio agent grounded on the Work Order table, add suggested prompts and a custom escalation topic, and use a second agent to compare the AI-generated plan from Lab 2 to the solution you built'
+    description: 'Create a Microsoft Copilot harness agent grounded on Work Order data, add suggested prompts and an escalation skill, and optionally build a Plan Comparison Assistant as a bonus task'
     duration: '45 minutes'
     level: 400
     islab: true
@@ -9,277 +9,260 @@ lab:
 
 # Build and evaluate a Copilot Studio agent for Contoso service managers
 
-In this exercise, you build two Copilot Studio agents. The first is a practical field service assistant grounded on your Work Order data — the kind of agent a real Contoso service manager would use. The second is a learning tool built for you as a student: a Plan Comparison assistant that lets you interrogate the AI-generated plan from Lab 2 and compare it to the solution you actually built across the course.
+In this exercise, you build a service assistant powered by the **Microsoft Copilot harness** and grounded in Work Order data. As a bonus task, you can create a Plan Comparison Assistant to help you compare your Lab 2 plan with the solution you built.
 
 This exercise should take approximately **45** minutes to complete.
 
 ## Scenario
 
-Service managers at Contoso Field Services spend significant time manually searching for information: which technician is overloaded, which customers have open Critical requests, and what was the resolution history for a specific account. The Copilot panel you enabled in Lab 7 helps with simple queries, but managers need a more guided, conversational assistant that understands Contoso-specific context.
+Contoso service managers need to find open Work Orders, review priorities and technician assignments, and prepare escalations. Your first agent answers questions using Dataverse records and uses a skill to provide an escalation checklist. The skill provides guidance only. It doesn't update records or notify anyone.
 
-In this exercise, you build a custom Copilot Studio agent grounded in the Work Order table, configure suggested prompts and a custom escalation topic, and test it against your data. You then build a second agent grounded on the three tables Plan Designer created in Lab 2 — **Account**, **Field Technician**, and **Service Request** — and use it to compare what was planned to what you actually built.
+You also inspect the plan-generated solution and your Contoso solution in Power Apps. In the bonus task, a second agent helps you compare your observations. Dataverse knowledge provides record context, not a complete inventory of your plan, apps, flows, or security configuration.
 
-## Task 1: Open the model-driven app and initiate agent creation
+> **Important:**
+> This lab uses the new Microsoft Copilot harness experience with **Build**, **Preview**, **Evaluate**, and **Monitor** tabs. Don't switch to Classic Experience. You test both agents in **Preview** without publishing or embedding them in an app. Your **Dev One** environment must have Copilot Credits available for creating and testing agents. If the required experience, permissions, or capacity isn't available, ask your instructor before continuing.
 
-You'll create the agent from inside the model-driven app's designer. This approach opens Copilot Studio already scoped to your environment, avoiding the sign-in and loading issues that can occur when navigating to Copilot Studio directly.
+## Task 1: Open Copilot Studio and check your environment
 
-1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and sign in with your Microsoft account.
+1. Open [**Copilot Studio**](https://copilotstudio.microsoft.com/) and sign in with the work or school account provided for your lab.
 
 1. Confirm you are in your **Dev One** environment.
 
-1. In the left navigation, select **Solutions**, then open the **Contoso Field Services** solution.
+1. In a separate tab, open [**Power Apps**](https://make.powerapps.com/), select the same environment, and open **Solutions** > **Contoso Field Services**.
 
-1. Open the **Contoso Service Management** model-driven app and select **Edit** to open it in the app designer.
+1. Open the **Contoso Service Management** app and inspect the Work Order records. Note a few customer names, priorities, request statuses, and technician assignments so you can check the agent's answers later.
 
-1. In the app designer, select the **Agents** tab in the left navigation pane.
-
-1. Select **+ Create agent**. Copilot Studio opens in a new browser tab, already scoped to your Dev One environment.
-
-1. You may be prompted to **Start a trial** when Copilot Studio opens. Select it to proceed. You may also be prompted to sign in with your email address. Follow the prompts to complete sign-in before continuing.
+1. If there are no records, create a few sample Work Orders in the app. Include different priorities and request statuses, and leave one without an assigned technician. Keep this Power Apps tab open.
 
 > **Note:**
-> If Copilot Studio gets stuck on a loading screen after sign-in, this is a known UI bug. To work around it:
-> 1. Open [**Power Automate**](https://make.powerautomate.com) in a new browser tab.
-> 1. Look at the URL in the address bar. It will contain a path like `/environments/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/`. Copy the value between `/environments/` and the next `/` — that is your environment ID.
-> 1. In the stuck Copilot Studio tab, replace the URL in the address bar with `https://copilotstudio.microsoft.com/environments/{your-environment-id}/home`, substituting your environment ID for `{your-environment-id}`.
-> 1. Press Enter to navigate. Copilot Studio should load correctly.
+> Dataverse knowledge requires Dataverse search, Microsoft authentication, and permission to read the selected tables. If a table isn't available, ask your instructor to check these prerequisites. Don't use anonymous authentication as a workaround for access to business data.
 
-## Task 2: Configure the agent in Copilot Studio
+## Task 2: Create and configure the service agent
 
-1. In Copilot Studio, skip any welcome messages that appear.
+1. Return to **Copilot Studio**. Select **Agents** in the side pane, and then select **New agent**.
 
-1. Confirm you are in the **Dev One** environment.
+1. Confirm the agent opens on the **Build** tab in the Microsoft Copilot harness experience.
 
-1. In the **What would you like to build?** text box on the Copilot Studio home page, enter the following description:
+1. In the name field, enter `Contoso Service Assistant`.
 
+1. In **Instructions**, enter:
+
+    ```text
+    You are a service management assistant for Contoso Field Services.
+    Help service managers find information in the connected Work Order knowledge source.
+    Be concise and professional. Include the customer name, priority, and request status when those values are available.
+    Use the connected data for factual claims about Work Orders. If you can't retrieve the information, say so instead of inventing records or values.
+    Ask for the customer or Work Order reference when a request is ambiguous.
+    Use the work-order-escalation skill when the user asks for escalation guidance.
+    You provide read-only assistance. Don't claim that you updated a record, notified a person, or completed an escalation.
     ```
-    An AI assistant for Contoso service managers. Answers questions about Work Orders, technician assignments, and resolution status using live Dataverse data.
-    ```
 
-1. Select the arrow or press Enter to submit. Copilot Studio generates a name, description, and instructions for the agent and opens the **Overview** page.
+1. Select the **Save** icon, which looks like a small disk. The button doesn't display the word **Save**.
 
-1. Review the generated values. Under the **Details** section, select **Edit** and update the **Name** to `Contoso Service Assistant`. The description and instructions don't have to be exact, but they should roughly match the following:
-    - **Name**: `Contoso Service Assistant`
-    - **Description**: `An AI assistant for Contoso service managers. Answers questions about Work Orders, technician assignments, and resolution status using live Dataverse data.`
-    - **Instructions**:
-
-        ```
-        You are a service management assistant for Contoso Field Services. You help service managers find information about open Work Orders, technician workloads, and customer histories. Always be concise and professional. When referencing Work Orders, include the customer name, priority, and current status. If you can't find the information requested, say so clearly and suggest how the manager might find it themselves.
-        ```
-
-1. Select **Save** in each section to save your changes.
+> **Note:**
+> Configure the name and instructions on **Build**. You don't need a separate agent **Description** field or an **Overview** tab.
 
 ## Task 3: Ground the agent on the Work Order table
 
-Grounding connects the agent to your Dataverse data so it can answer questions using real records rather than general knowledge.
+Grounding connects the agent to your business data. It helps the agent answer record-based questions, but doesn't guarantee correct or complete answers.
 
-> **Important:**
-> Two prerequisites are required before Dataverse knowledge sources will work:
-> - **Dataverse Search** must be enabled in your environment. If you can't add a Dataverse table in the steps below, ask your administrator to enable Dataverse Search in the Power Platform admin center.
-> - The agent's authentication must be set to **Authenticate with Microsoft**. To verify or set this, in the agent designer, select **Settings**, then **Security**, then **Authentication**, choose **Authenticate with Microsoft**, and select **Save**.
+1. In the agent designer toolbar, select the **three dots (...)** > **Settings**.
 
-1. In the agent designer, select the **Knowledge** tab in the top navigation.
+1. Select **Safety & access**. If **Authentication** isn't already set to **Authenticate with Microsoft**, change it and select **Done**. If it's already selected, no change is needed and **Done** is grayed out.
 
-1. Select **+ Add knowledge**.
+1. On **Build**, select the **plus sign (+)** in the **Knowledge** section.
 
-1. Select **Dataverse** as the knowledge source.
+1. Select **Dataverse**, then search for and select **Work Order** (`contoso_workorder`).
 
-1. Search for and select the **Work Order** table (`contoso_workorder`).
-
-1. Select **Add to agent**. The agent is now grounded on your Work Order data.
+1. Select **Add to agent** and save the agent.
 
 > **Note:**
-> When grounded on a Dataverse table, the agent can retrieve and summarize records using natural language queries. It respects Dataverse security — it only returns records that the signed-in user has permission to see based on their assigned security role.
+> If Dataverse isn't offered or the table is missing, ask your instructor to check Dataverse search, table search configuration, your permissions, and source availability. If the source shows a readiness status, wait until it's ready before testing. Verify answers against the records you can access in Power Apps.
 
 ## Task 4: Configure suggested prompts
 
-Suggested prompts appear at the start of a conversation, giving users ready-made questions to choose from. They help service managers get value from the agent immediately without having to think of what to ask.
+Suggested prompts give users examples of questions they can ask. You'll also use them to test the agent.
 
-1. In the agent designer, select the **Overview** tab.
+1. In the agent designer toolbar, select the **three dots (...)** > **Settings**.
 
-1. Scroll down to the **Suggested prompts** section and select **+ Add suggested prompts**.
+1. Select **Greeting & prompts**.
 
-1. Add the following suggested prompts. For each one, enter a **Title** (the label users see) and a **Prompt** (the text sent to the agent):
+1. Under **Suggested prompts**, select **Add a suggested prompt**. Add the following prompts, using the titles where a title field is provided:
 
     | Title | Prompt |
     |---|---|
-    | Show open Work Orders | `Show me all open Work Orders` |
-    | Critical requests | `Which Critical requests need attention?` |
-    | Unassigned Work Orders | `Are there any Work Orders without an assigned technician?` |
-    | Recent status | `What's the status of recent Work Orders?` |
+    | Open Work Orders | `Show me examples of open Work Orders, including customer name and priority.` |
+    | Critical requests | `Find Work Orders with Critical priority and show their request status.` |
+    | Unassigned Work Orders | `Find Work Orders without an assigned technician.` |
+    | Escalation guidance | `Help me prepare to escalate a Work Order.` |
 
-1. Select **Save**.
-
-> **Note:**
-> Suggested prompts are not visible in the Copilot Studio test panel. They appear on the agent's welcome page only when the agent is deployed to a channel such as Teams or an embedded app. You won't see them during testing in this lab, but they would be ready in a published or deployed agent.
-
-## Task 5: Create an escalation topic
-
-Topics let your agent respond to specific phrases with a guided, structured response — going beyond open-ended Q&A to deliver a consistent workflow. Unlike knowledge-based answers (which are generative), topics follow a defined path you control. You'll create an escalation topic that walks a service manager through a checklist when they need to escalate a Critical Work Order.
-
-1. In the agent designer, select the **Topics** tab in the top navigation.
-
-1. Select **+ Add a topic** > **From blank**.
-
-1. At the top of the canvas, name the topic `Work Order Escalation`.
-
-1. Select the **Trigger** node. Because your agent uses generative orchestration, the trigger shows **The agent chooses** rather than a list of phrases. In the description text box, enter the following:
-
-    ```
-    Trigger this topic when the user wants to escalate a Work Order, mentions a critical issue, or asks for help with an urgent situation that needs immediate attention.
-    ```
-
-   > **Note:**
-   > With generative orchestration, you describe the topic's purpose in plain language rather than listing exact phrases. The AI reads this description to decide when to route the conversation to this topic — so a clear, specific description produces more reliable triggering.
-
-1. Below the trigger node, select **+** to add a node, then select **Send a message**. Enter the following:
-
-    ```
-    I can help you escalate this Work Order. Let's make sure everything is in order before we proceed.
-    ```
-
-1. Add another **Send a message** node with the following escalation checklist:
-
-    ```
-    Before escalating, confirm the following:
-    - The Work Order has a customer name and issue description
-    - Priority is set to Critical or High
-    - A technician is assigned (or your escalation includes a request to assign one)
-    - The requesting manager has been notified
-
-    Update the Work Order record with any missing information before proceeding.
-    ```
-
-1. Add a final **Send a message** node:
-
-    ```
-    Once the checklist is complete, contact the assigned technician directly and notify your service lead. Document the escalation in the Work Order's resolution notes.
-    ```
-
-1. Select **Save** to save the topic.
+1. Select **Done**.
 
 > **Note:**
-> Topics take priority over generative answers. When a user sends a message that matches a trigger phrase, the agent follows the topic's defined path rather than generating a free-form response. This makes topics ideal for high-stakes scenarios — like escalations — where you want consistent, predictable behavior.
+> You'll try these suggested prompts when you test the agent in Task 6.
 
-## Task 6: Test the agent in Copilot Studio
+## Task 5: Create an escalation skill
 
-Before evaluating, test the agent to confirm it responds correctly — both to Work Order data questions and to the escalation topic you created.
+A skill gives the agent reusable instructions for a specific task. Unlike the standard harness's topic canvas, it doesn't define a fixed sequence of message nodes. You'll create a skill that guides a manager through an escalation checklist without changing any data.
 
-1. In the agent designer, select **Test** (in the top-right area) to open the test chat panel.
+1. On **Build**, select **Skills** in the components panel.
 
-1. Try the following in the test chat:
-    - `How many open Work Orders do we have?`
-    - `Show me all Critical priority requests`
-    - `Which requests don't have an assigned technician?`
-    - `I need to escalate this`
+1. Select **Create from blank** in **Add skill**.
 
-1. Review the responses. The first three should return data-driven answers from your Work Order table. The last should trigger the **Work Order Escalation** topic and walk through the checklist.
+1. For **Name**, enter `work-order-escalation`.
 
-   > **Note:**
-   > If your environment doesn't have any Work Order records yet, create a few test records in the model-driven app from Lab 6 before testing. Use different customers, priorities, and statuses to get useful responses.
+1. For **Description**, enter:
 
-1. If responses are inaccurate or overly generic, select the response and use the **Feedback** controls to help improve the agent.
-
-## Task 7: Explore the Plan Designer solution
-
-In Lab 2, Plan Designer generated a solution with three tables: **Account**, **Field Technician**, and **Service Request**. Before grounding your comparison agent on them, take a moment to understand what each table represents — and how it relates to what you actually built.
-
-1. Keep the Copilot Studio tab open. In a new tab, open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and navigate to **Solutions**.
-
-1. Locate the solution you created in Lab 2 with Plan Designer and open it. (It may be named something like **Field Service Request Manager** — if you're not sure which one it is, ask your instructor.)
-
-1. Select **Objects** and expand **Tables**. The tables listed here are the ones the Data Agent created in Lab 2. Your tables might not match a peer's — that's fine. Take note of the **Display Name** of each table. You'll use those names in Task 8 to ground the comparison agent.
-
-## Task 8: Create a Plan Comparison agent
-
-Now you'll create a second agent, a **Plan Comparison Assistant**, grounded on the Plan Designer tables and your Work Order table. You'll use the test panel to ask it comparison questions that surface the architectural differences between what was planned and what you built.
-
-1. Switch to your **Copilot Studio** browser tab. In the left navigation, select **Agents**.
-
-1. In the Copilot text box, enter:
-
-    ```
-    An assistant that helps compare an AI-generated solution plan to the actual solution that was built. It can answer questions about what was planned, what was built, and what differences exist between the two.
-    ```
-    
-1. Select the arrow to submit and wait for the agent to provision.
-
-1. Review the generated name. Under the **Details** section, select **Edit** and update the name to `Plan Comparison Assistant`, then select **Save**.
-
-1. On the **Overview** page, find the **Instructions** section and select **Edit.**
-
-1. Update it to include the following, substituting your own plan table names where indicated:
-
-    ```
-    You have access to two sets of data. The [your **Plan** table names] tables represent an AI-generated solution plan created in Lab 2. The Work Order (contoso_workorder) table represents the solution that was actually built during this course. When asked comparison questions, always frame your answers in terms of "what the plan suggested" versus "what was built."
+    ```text
+    Guide a Contoso service manager through preparing a Work Order escalation. Use when the user asks to escalate a Work Order or requests an escalation checklist.
     ```
 
-   > **Note:**
-   > This context is critical. Without it, the agent sees all four tables equally and can't reason about which represents the plan and which represents the built solution.
+1. In **Instructions**, enter:
 
-1. Select **Save**.
+    ```markdown
+    # Work Order escalation guidance
 
-1. Select the **Knowledge** tab, then select **+ Add knowledge**.
+    1. Ask which Work Order the manager wants to escalate if the customer or Work Order reference is missing. Don't choose a record for the manager.
+    2. Use available Work Order knowledge to help review the record. Distinguish retrieved facts from details supplied by the manager. If data isn't available, ask the manager to check the record in Power Apps.
+    3. Present this checklist:
+       - Confirm the customer name and issue description.
+       - Confirm that Priority is Critical or High.
+       - Identify the assigned technician, or include a request for assignment.
+       - Identify the service lead who needs to be notified.
+    4. Identify missing information without inventing values. If the priority isn't Critical or High, explain that the manager should review it before following this escalation checklist.
+    5. Tell the manager to update missing information in the model-driven app and contact the technician and service lead through their normal process.
+    6. End by stating that you provided guidance only. You haven't changed a Work Order, contacted anyone, or completed the escalation.
+    ```
 
-1. Select **Dataverse**. Search for and add each of the Plan Designer-created tables you noted in Task 7.
-
-1. Select **Add to agent.**
-
-1. Select **+ Add knowledge** again, select **Dataverse**, and add the **Work Order** table (`contoso_workorder`). 
-
-1. Select **Add to agent**.
-
-1. Select **Test** to open the test panel and try the following questions:
-    - `Can you summarize the tables I built versus the tables the Plan created?`
-    - `What fields does the Service Request table have?`
-    - `How does the Field Technician table relate to Service Requests?`
-    - `What fields does our Work Order table have?`
-    - `How is the Work Order table different from the Service Request table?`
-
-1. Review the responses and take notes on what the agent returns for each question. You'll use these observations in Task 9.
+1. Select **Create**. The skill is added to the agent. No additional save is needed.
 
 > **Note:**
-> The quality of the agent's responses depends on how much data is in your tables. If the Plan Designer tables are mostly empty, responses will be sparse — which is itself a useful observation about the limits of plan-only data as a knowledge source.
+> This skill guides the agent's response. It isn't an authorization control or an automated escalation workflow. A real record update or notification requires a configured tool with appropriate permissions. You don't add an action tool in this lab.
 
-## Task 9: Reflect and share out
+## Task 6: Test and refine the service agent
 
-The Plan Comparison agent can reason about table schemas and data, but a solution is more than tables. Cloud flows, apps, and security roles exist only as solution components, not as Dataverse records, so the agent has no visibility into them. To get the full picture, you'll browse the solution manually alongside your agent observations.
+Use **Preview** to check the agent's data retrieval and escalation guidance.
 
-1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and navigate to **Solutions**. Open the solution you created in Lab 2 with Plan Designer.
+1. Select the **Preview** tab.
 
-1. Select **Objects** and spend 2—3 minutes browsing through the full component list. Look at each category:
-    - **Tables:** compare to what the agent told you about the plan's data model
-    - **Cloud flows:** did the plan generate any automation?
-    - **Apps:** what app structure did the plan suggest?
-    - **Security roles:** did the plan include any roles?
+1. Try the four prompts from Task 4. For the data questions, compare the answers with the records in your Power Apps tab. Don't assume a retrieved list contains every matching record.
 
-1. Review your notes from the Plan Comparison agent. Use these questions to guide your thinking:
-    - Did your plan create a dedicated technician table? In the course labs, technician assignment was handled as a lookup field on the Work Order rather than a separate entity — did your plan do the same, or something different?
-    - Did your Work Order table relate to an Account entity, or did it store customer information as a plain text field? What did the plan do?
-    - Compare the columns on your plan's core service request table to the fields on your Work Order table. What concepts overlap? What's missing from one side?
+1. With **Debug mode** on, inspect the activity trace for the knowledge sources and skill used. Confirm that record-based answers use the Work Order source and that escalation guidance uses `work-order-escalation`.
 
-1. Based on what you saw in the solution and what the Plan Comparison agent returned, identify:
-    - **One thing that matched** (for example, did both solutions have a concept of a service request/work order and technician assignment?)
-    - **One thing that diverged** (for example, the plan used a separate **Field Technician** table while you used a lookup field, or the plan used the **Account** entity while you used a plain text customer name field)
-    - **One thing you added** (something meaningful you built that wasn't in the plan at all, like the escalation topic, security roles, the model-driven app dashboard, or the Copilot Studio agent itself)
+1. Start a new conversation and enter `I need to escalate this`. Confirm that the agent asks which Work Order you mean rather than selecting one or claiming success. Provide a customer name or reference from your sample records and review the checklist.
 
-1. Be prepared to share at least one of your findings with the class. Here are a few discussion points to get you started:
-   - *"Did anyone's plan accurately predict the security role structure?"*
-   - *"What did the plan get right about the data model?"*
-   - *"What did you build in these labs that surprised you — things the plan never anticipated?"*
-   - *"If you were starting a real field service project tomorrow, how would you use Plan Designer differently?"*
-   - *"What seems easier: creating the model from scratch like we did, or editing components that the Plan Designer created?"*
+1. Ask about a customer or Work Order reference that doesn't exist in your sample data. Confirm that the agent acknowledges missing information rather than inventing a record.
+
+1. Turn **Debug mode** off to review the end-user view. Confirm that the answer remains understandable without the debugging details and doesn't claim to have changed data or notified anyone.
+
+1. If a check fails, return to **Build**, refine the instructions, knowledge description, or skill, save, and retest in a new conversation. Use response feedback to record issues, but don't treat feedback alone as a configuration fix.
+
+> **Note:**
+> **Preview** is for interactive testing. **Evaluate** supports repeatable test sets. This lab uses manual checks in Preview and doesn't require an automated evaluation run or publishing.
+
+## Task 7: Inspect the plan and the solution you built
+
+In Lab 2, Plans generated a proposed solution. The generated tables and other components can vary. Inspect your actual results instead of assuming everyone has Account, Field Technician, and Service Request tables.
+
+1. In **Power Apps**, select **Solutions** and open the solution you created with Plans in Lab 2. If you're unsure which one it is, ask your instructor.
+
+1. Select **Objects** and inspect the tables. Open the relevant tables to review their columns and relationships. Also check which apps, cloud flows, and security roles are present.
+
+1. In a second Power Apps tab, inspect the **Contoso Field Services** solution. Compare its **Work Order** table and the other components you built with the Lab 2 solution.
+
+1. Write a short comparison in this format, replacing the placeholders with your observations:
+
+    ```text
+    Lab 2 plan-generated solution:
+    - Table names:
+    - Relevant columns and relationships:
+    - Apps, cloud flows, and security roles observed:
+
+    Contoso solution built during the course:
+    - Work Order columns and relationships:
+    - Apps, cloud flows, and security roles observed:
+
+    Details I haven't verified:
+    ```
+
+1. Keep the table display names and your notes available if you choose to complete the bonus task. Include only lab information, not credentials or sensitive data.
+
+## Task 8 (Bonus): Create a Plan Comparison Assistant
+
+This task is optional. If you skip it, continue to **Verify your work**.
+
+Your second agent combines your verified observations with available record context. Connecting a table doesn't give the agent access to the original plan or the complete solution definition.
+
+### Create the agent
+
+1. Return to **Copilot Studio**, select **Agents** > **New agent**, and confirm the **Build** tab is active in the Microsoft Copilot harness experience.
+
+1. Enter `Plan Comparison Assistant` in the name field.
+
+1. In **Instructions**, enter:
+
+    ```text
+    Help a student compare the solution generated from their Lab 2 plan with the Contoso solution they built during the course.
+    Ask the student to supply their inspection notes before comparing solution architecture.
+    Treat those notes as student-provided observations, not as an independently verified solution inventory.
+    Use connected Dataverse knowledge only for available record context. Don't claim that it gives you the original plan, all table definitions, apps, flows, or security roles.
+    Frame comparisons as "plan-generated solution" versus "solution built during the course."
+    Separate observations from recommendations. Identify missing evidence and suggest what the student should inspect in Power Apps.
+    Don't invent tables, columns, relationships, records, or solution components.
+    ```
+
+1. Select the **Save** icon, which looks like a small disk. The button doesn't display the word **Save**.
+
+1. Open the toolbar's **three dots (...)** > **Settings** > **Safety & access**. If **Authentication** isn't already set to **Authenticate with Microsoft**, change it and select **Done**. If it's already selected, no change is needed and **Done** is grayed out.
+
+### Add knowledge and compare
+
+1. On **Build**, select the **plus sign (+)** in the **Knowledge** section, and then select **Dataverse**.
+
+1. Select the relevant tables you identified in the Lab 2 solution, and then select **Add to agent**.
+
+1. Select the **plus sign (+)** in the **Knowledge** section again, select **Dataverse**, and add the **Work Order** table (`contoso_workorder`) as another knowledge source by selecting **Add to agent**. No additional save is needed.
+
+1. Select **Preview** and paste your inspection notes from Task 7. Ask:
+
+    ```text
+    Using these inspection notes, compare the plan-generated solution with the solution I built during the course. Identify one similarity, one difference, and one question I should investigate. Distinguish my observations from any record context you retrieve.
+    ```
+
+1. Ask a follow-up question about a column or relationship you recorded in your notes. Then ask about a component you haven't described, such as a security role. Check that the agent identifies missing evidence instead of inventing a definition.
+
+1. Review the sources in the activity trace and verify the comparison against Power Apps. Record one useful observation and any unsupported claim. If needed, refine the instructions and retest.
+
+> **Note:**
+> Empty plan-generated tables might provide little record context. The architectural comparison relies on your inspection notes. If a table isn't available as knowledge, ask your instructor to check search and access configuration rather than substituting an unrelated table.
+
+### Reflect and share out
+
+Use your Power Apps inspection notes and the comparison agent's responses. You remain responsible for checking the evidence.
+
+1. Review your notes and check any unsupported claims against the actual solutions. For example:
+    - Did the plan generate a dedicated technician table, while your Work Order uses a lookup to the User table?
+    - Did the plan relate requests to an Account table, while your Work Order stores a customer name?
+    - Which columns overlap, and which exist only in one solution?
+    - Which apps, flows, or security roles did you observe rather than infer?
+
+1. Identify **one similarity**, **one difference**, and **one thing you built beyond the plan**, such as the escalation skill, a dashboard, or a security role.
+
+1. Be prepared to share a finding with the class:
+    - What did the plan get right about the data model?
+    - What did the comparison agent need you to supply or verify?
+    - How would you use Plans differently on a future project?
 
 > **Tip:**
-> AI-assisted planning is a powerful starting point, not a finished blueprint. The gap between what a plan generates and what a real solution requires is exactly where human judgment, domain expertise, and iterative testing add value. You've experienced that gap firsthand across these labs.
+> AI-assisted planning is a starting point, not a finished blueprint. The differences between a generated plan and a working solution show where human judgment, domain knowledge, and testing add value.
 
 ## Verify your work
 
-Before moving on, confirm the following:
+Before you finish, confirm the following:
 
-- The **Contoso Service Assistant** agent exists in Copilot Studio
-- The agent is grounded on the **Work Order** (`contoso_workorder`) Dataverse table
-- The agent has at least four suggested prompts configured
-- The **Work Order Escalation** topic exists and triggers correctly on escalation phrases
-- The **Plan Comparison Assistant** agent exists in Copilot Studio and is grounded on tables you identified in Task 7 and the **Work Order** table.
-- You can articulate at least one thing the plan predicted correctly, one divergence, and one thing you built beyond the plan
+- The **Contoso Service Assistant** uses the Microsoft Copilot harness and has the Work Order table configured as knowledge.
+- Four suggested prompts are saved in **Greeting & prompts**.
+- The **work-order-escalation** skill provides a checklist and asks for a Work Order reference when one is missing.
+- Preview checks show record-grounded answers where data is available, appropriate handling of missing information, and no claims of completed updates or notifications.
+- **Bonus task only:** The **Plan Comparison Assistant** uses your inspection notes and the configured Dataverse sources without claiming to have inspected the full solutions.
+- **Bonus task only:** You can explain one similarity, one difference, and one addition beyond the plan using evidence you checked in Power Apps.
