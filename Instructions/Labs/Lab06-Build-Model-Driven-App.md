@@ -178,6 +178,12 @@ Dashboards let managers see their most important data at a glance in a single pa
 
 1. Name the dashboard `Service Manager Dashboard`.
 
+   > **Note:** If the designer is blank and doesn't show the List and Chart component icons, you can't complete the dashboard in this designer. Use the existing view and chart in the app instead:
+   >
+   > 1. Close the dashboard designer without saving the empty dashboard. Return to the solution and select **Publish all customizations**.
+   > 1. Return to the model-driven app designer and select **Work Orders view**. In the right pane, select **Charts**. If **Requests by Priority** is under **Not in this app**, select its ellipsis and then **Add**. Select **Save**.
+   > 1. Skip the remaining steps in this task and continue to Task 8. You can view the chart alongside a Work Orders view there; this doesn't create a dashboard page.
+
 1. In the left column component, select the **List** icon (the grid icon in the center of the panel). Configure it and select **Add**:
     - **Record type**: Work Orders
     - **View**: High Priority Work Orders
@@ -220,4 +226,6 @@ Dashboards let managers see their most important data at a glance in a single pa
 
 1. Select **Save & Close** and confirm the new record appears in the **Active Work Orders** view.
 
-1. Select **Service Manager Dashboard.** Your pie chart should have updated to show a Low priority work order.
+1. If you created the dashboard, select **Service Manager Dashboard**. Your pie chart should have updated to show a Low priority work order.
+
+1. If you skipped the dashboard because the designer was blank, stay on the **Active Work Orders** view and select **Show Chart** on the command bar. Select **Requests by Priority** from the system charts. The chart alongside the view should show a Low priority work order.
