@@ -35,7 +35,7 @@ You'll build an approval flow that triggers when a Work Order's priority is set 
 
 ## Task 2: Look up the Priority choice value in Dataverse
 
-Before building the condition, you need to find the integer value that Dataverse stores for **Critical** priority. Power Automate receives this integer when the trigger fires, not the display label.
+Before configuring the trigger filter, you need to find the integer value that Dataverse stores for **Critical** priority. Power Automate receives this integer when the trigger fires, not the display label.
 
 1. Open a new browser tab and go to [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com`. Ensure you are in your **Dev One** environment.
 
@@ -56,18 +56,15 @@ Before building the condition, you need to find the integer value that Dataverse
     - **Change type**: Added or Modified
     - **Table name**: Work Orders
     - **Scope**: Organization
-
-1. Select **+** underneath the trigger step, search for `Condition`, and select **Condition** (under Control). Configure the condition:
-    - **Value** (left): Type `/` and select **Insert dynamic content**. Search for and select **Priority** from the trigger
-    - **Operator**: is equal to
-    - **Value** (right): The integer value you noted in Task 2 (the number may have appeared with commas in the text box, but don't include commas)
+    - **Select columns**: `contoso_priority`
+    - **Filter rows**: `contoso_priority eq 330650003` (replace `330650003` with the integer value you noted in Task 2 if different, without commas)
 
 > **Note:**
-> Dataverse stores choice column selections as integers, not text labels. Power Automate receives the integer value when the trigger fires, so your condition must match it exactly.
+> The trigger watches for changes to Priority and filters for the Critical integer value. Updates to other columns won't trigger the flow, and resetting Priority to High won't match the filter.
 
 ## Task 4: Add the approval action
 
-1. In the **True** branch of the condition, select the plus sign to add an action.
+1. Select the plus sign underneath the trigger to add an action.
 
 1. Search for and select **Start and wait for an approval** (Approvals connector).
 
@@ -89,8 +86,7 @@ Before building the condition, you need to find the integer value that Dataverse
         Please approve to proceed with technician assignment, or reject to return the request to High priority.
         ```
 
-    - **Item link customer**: Replace `[Customer Name]` with the **Customer Name** dynamic content.
-    - **Item link issue**: Replace `[Issue Description]` with the **Issue Description** dynamic content.
+    In **Details**, replace `[Customer Name]` with the **Customer Name** dynamic content and `[Issue Description]` with the **Issue Description** dynamic content. These are placeholders in the message, not the **Item link** or **Item link description** fields.
 
 1. Select **Save**.
 
@@ -155,6 +151,8 @@ Now you'll add actions for both the approved and rejected paths.
 1. Return to the flow run and confirm it completes successfully, reaching the **Update a row** step.
 
 1. In Power Apps, verify that the **Request Status** of the Work Order has been updated to `Assigned`. (You can refresh the form if you don't see it update immediately.)
+
+1. Check the flow's run history and confirm that the status update didn't start another run.
 
 > **Note:**
 > Approval flows pause execution and wait indefinitely for a response. In production, you would typically add a timeout action (using **Run after** settings or a parallel branch with a delay) to handle requests that are never responded to.
