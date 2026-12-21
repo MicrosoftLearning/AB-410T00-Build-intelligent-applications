@@ -23,7 +23,7 @@ Agents currently answer these questions manually, searching through documentatio
 
 First, you write a simple prompt and observe how specificity affects the quality of the response.
 
-1. Open [**Microsoft Copilot**](https://copilot.microsoft.com) at `https://copilot.microsoft.com` and sign in with your Microsoft account.
+1. Open [**Microsoft Copilot**](https://copilot.cloud.microsoft) at `https://copilot.cloud.microsoft` and sign in with your Microsoft account.
 
 1. Select your **Work** account if prompted.
 
@@ -70,6 +70,8 @@ Next, you give the AI a defined role and background context before asking your q
 
 Now you practice controlling the length, format, and audience of the response.
 
+1. Start a new conversation in Copilot by selecting **New chat**.
+
 1. Enter the following prompt, which adds specific output constraints:
 
     ```
@@ -94,6 +96,8 @@ Now you practice controlling the length, format, and audience of the response.
 ## Task 4: Use few-shot examples
 
 Few-shot prompting gives the AI examples of the style and format you want before asking your real question.
+
+1. Start a new conversation in Copilot by selecting **New chat**.
 
 1. Enter the following prompt:
 
