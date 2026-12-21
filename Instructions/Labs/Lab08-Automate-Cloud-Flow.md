@@ -56,12 +56,6 @@ Not all new Work Orders will have a technician assigned yet — some will be una
     - **Operator**: is not equal to
     - **Value** (right side): leave blank (empty string)
 
-1. With the condition still selected, open the **Copilot** pane (if it isn't already open) by selecting the Copilot icon in the upper-right corner of the flow designer. Enter the following prompt:
-
-    `Explain what this condition does.`
-
-    Copilot should return a response similar to: *"The condition checks if the field contoso_assignedtechnician_value is not empty. If a technician is assigned, the actions inside the True branch will run. If no technician is assigned, the actions inside the False branch will run."*
-
 ## Task 4: Add the email notification action
 
 1. In the **True** branch of the condition, select the plus sign to add an action.
@@ -79,7 +73,9 @@ Not all new Work Orders will have a technician assigned yet — some will be una
 
 1. Search for and select **Send an email (V2)** from **Office 365 Outlook** connector.
 
-1. When prompted, select **Sign in** and sign in with your Administrator email address provided by your Authorized Lab Host. If prompted, accept the permissions. If the sign-in window doesn't appear, check that your pop-up blocker is turned off.
+1. Set the connection name to `Contoso Technician Notifications`
+
+1. Select **Sign in** and sign in with your Administrator email address provided by your Authorized Lab Host. If prompted, accept the permissions. If the sign-in window doesn't appear, check that your pop-up blocker is turned off.
 
 1. Configure the email:
     - **To**: Select the gear icon above the field and select **Use dynamic content**. Then start typing `/` and select **Insert dynamic content.** Search for and select **Primary Email** from the **Get a row by ID** action.
@@ -105,7 +101,7 @@ Not all new Work Orders will have a technician assigned yet — some will be una
 
         For **Customer Name** and **Issue**, delete the bracket text, then type `/` and select **Insert dynamic content**. Search for and select the matching field from the **When a row is added, modified or deleted** trigger.
         
-        For **Priority**, delete the bracket text, type `/`, select **Insert expression**, and add the following expression: `triggerBody()?['contoso_priority@OData.Community.Display.V1.FormattedValue']` to display the priority label instead of the numeric value. Select **Add** to add the expression.
+        For **Priority**, delete the bracket text, type `/`, select **Insert expression**, and add the following expression: `triggerBody()?['_contoso_priority_label']` to display the priority label instead of the numeric value. Select **Add** to add the expression.
 
 1. Select **Save** in the top toolbar.
 
