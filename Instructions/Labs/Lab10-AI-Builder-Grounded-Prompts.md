@@ -74,7 +74,7 @@ Grounding the prompt in Dataverse data means the AI will base its answers on act
     - Request Status
     - Resolved Date
 
-1. Select **Add**.
+1. Select **Add**, then select **No filter** when prompted to filter knowledge by a column.
 
 > **Note:**
 > Grounding limits the AI's responses to information from your selected data source. This is critical for accuracy in business scenarios — you want the AI to answer based on Contoso's actual data, not make up plausible-sounding answers.
@@ -89,7 +89,7 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 1. Select the input placeholder that appears and rename it from **Text input** to `CustomerName`.
 
-1. Optionally, add sample data to the input by selecting it and entering a test value such as `Fabrikam Industries`. This is used when you test the prompt.
+1. Add sample data to the input by selecting it and entering `Fabrikam Inc`. This is used when you test the prompt.
 
 1. Ensure the end of your prompt instruction reads:
 
@@ -104,9 +104,9 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 1. In the prompt editor, select **Test**.
 
-1. Review the response. The AI should reference any Work Order records linked to Fabrikam Industries and summarize the relevant history.
+1. Review the response. The AI should reference any Work Order records linked to Fabrikam Inc and summarize the relevant history.
 
-1. Test with another customer name by selecting the **CustomerName** input pill, changing the sample data to `Northwind Traders`, and selecting **Test** again.
+1. Test with another customer name by selecting the **CustomerName** input pill, changing the sample data to `Tailwind Traders`, and selecting **Test** again.
 
 > **Note:**
 > The quality of grounded responses depends on how much data exists in the table. In a production environment with hundreds of records, the AI's responses become significantly more useful.
