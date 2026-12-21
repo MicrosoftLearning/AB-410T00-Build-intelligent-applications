@@ -143,7 +143,7 @@ Now you'll connect the gallery on the first screen to the detail screen.
 
 1. With the navigation working, you need to pass the selected item to the detail form. Select the **Form** on **DetailScreen**.
 
-1. The **Properties** pane will appear on the right. Select **Advanced.**
+1. The **Properties** pane will appear on the right. Select **Advanced**.
 
 1. Set the **Item** property to:
 
