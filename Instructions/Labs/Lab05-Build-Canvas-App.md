@@ -67,7 +67,7 @@ Now you'll set up the main screen to display a gallery of Work Orders.
     - **Subtitle**: select `contoso_issuedescription`
     - **Title**: select `contoso_customername`
 
-1. Select **+ Insert** > **Text label** to add a title bar at the top of the screen.
+1. Select **+ Insert** > **Text** to add a title bar at the top of the screen.
 
 1. Set the label **Text** property to `"My Work Orders"` in the formula bar.
 
@@ -86,7 +86,7 @@ Now you'll add a second screen where technicians can view full details and updat
 
 1. Rename the new screen to `DetailScreen` by double-clicking its name in the screens panel.
 
-1. On **DetailScreen**, select **+ Insert** > **Edit form**.
+1. On **DetailScreen**, select **+ Insert** > **Form**.
 
 1. When prompted to connect a data source, select **Work Orders**.
 
@@ -209,7 +209,7 @@ Now you'll wire the flow to the canvas app and display the AI suggestion on scre
 
 1. Select the **Copilot** button and select **Explain this formula.** You should see that Copilot is aware that the expression will set the Suggested Priority value returned by the flow.
 
-1. Add a **Text label** below the button. In the **Properties** panel, set the **Color** to blue so the AI suggestion stands out on screen. Expand the text label so it spans the whole length of the screen.
+1. Select **+ Insert** > **Text** below the button. In the **Properties** panel, set the **Color** to blue so the AI suggestion stands out on screen. Expand the text label so it spans the whole length of the screen.
 
 1. Set its **Text** property to:
 
