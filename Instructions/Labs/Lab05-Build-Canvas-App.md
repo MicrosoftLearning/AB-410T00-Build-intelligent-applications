@@ -108,12 +108,7 @@ Now you'll add Back and Save buttons so technicians can navigate and submit upda
 
 1. When the button is inserted, notice the formula bar at the top of the screen. The property dropdown on the left side already shows **OnSelect** by default.
 
-1. Before using Copilot, clear any existing content from the formula bar — if there's already a formula there, Copilot will append to it rather than replace it.
-
-1. Select the **Copilot** icon in the formula bar and select **Create a formula (preview)**. This button will navigate back to the previous screen, so type `go back to the previous screen` and press **Enter**. Copilot suggests the formula `Back()`. Select **Apply** to apply it.
-
-   > **Note:**
-   > If Copilot isn't available in your environment, or gives you a response you didn't expect, you can type `Back()` directly in the formula bar.
+1. Replace any existing formula in the formula bar with `Back()`. This button will navigate back to the previous screen.
 
 1. Now set the button label: select the property dropdown and choose **Text**. Type `"Back"` in the formula bar.
 
@@ -142,15 +137,9 @@ Now you'll connect the gallery on the first screen to the detail screen.
 
 1. Now set the **OnSelect** property of **NextArrow**. When a technician taps the arrow on a gallery item, you want the app to navigate to the detail screen for that request with a slide transition. Confirm the property dropdown in the formula bar shows **OnSelect**.
 
-1. Clear any existing content from the formula bar — Copilot appends to whatever is already there.
-
-1. Select the **Copilot** icon and choose **Create a formula (preview)**. Describe what you want — for example, type `navigate to the detail screen with a slide transition` and press **Enter**.
-
-1. Review the formula Copilot suggests. It should be:
+1. Replace any existing formula in the formula bar with:
 
     `Navigate(DetailScreen, ScreenTransition.Cover)`
-
-    If Copilot's suggestion matches, select **Apply**. If it doesn't match exactly, select **Discard**, then type the formula above directly in the formula bar.
 
 1. With the navigation working, you need to pass the selected item to the detail form. Select the **Form** on **DetailScreen**.
 
