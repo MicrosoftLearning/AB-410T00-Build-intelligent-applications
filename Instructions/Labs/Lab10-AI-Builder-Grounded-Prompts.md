@@ -28,7 +28,7 @@ Both patterns are useful in different situations. The standalone prompt is flexi
 
 1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and sign in with your Microsoft account.
 
-1. Confirm you are in your training environment.
+1. Confirm you are in your **Dev One** environment.
 
 1. In the left navigation, select **AI hub**.
 
@@ -111,11 +111,19 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 > **Note:**
 > The quality of grounded responses depends on how much data exists in the table. In a production environment with hundreds of records, the AI's responses become significantly more useful.
 
+## Add the prompt to the solution
+
+1. In Power Apps, select **Solutions** and open **Contoso Field Services**.
+
+1. Select **Add existing** > **AI models** > **AI Builder prompt**.
+
+1. Select **Contoso Service History Assistant**, then select **Add**.
+
 ## Task 6: Configure a row summary for the Work Order table
 
 The standalone prompt you built in Tasks 1–5 is interactive — an agent runs it on demand and asks questions. Now you'll configure a **row summary** for the Work Order table. A row summary tells Copilot in model-driven apps which fields to use when generating an AI-powered summary of a record, shown automatically when an agent opens a Work Order.
 
-1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and navigate to **Tables** > **Work Order**.
+1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com`, confirm you are in your **Dev One** environment, and navigate to **Tables** > **Work Order**.
 
 1. Select **Row summary** in the Customizations section.
 
@@ -135,6 +143,12 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 
 1. Select **Apply to main forms.**
 
+1. Return to **Solutions** > **Contoso Field Services**.
+
+1. Select **Add existing** > **More** > **Other** > **AI Skill Config**.
+
+1. Select the row for the **Work Order** table, then select **Add**. This adds the row summary prompt configuration to the solution.
+
 ## Task 7: View the row summary in the model-driven app
 
 1. Open the **Contoso Service Management** model-driven app.
@@ -142,3 +156,8 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 1. Navigate to a **Work Order** record that has values in the **Customer Name**, **Issue Description**, **Priority**, and **Request Status** fields.
 
 1. Copilot displays an AI-generated summary of the record based on the columns you configured. The summary updates each time you open a record with no manual action required from the agent.
+
+## Verify your work
+
+- **Contoso Service History Assistant** appears in the **Contoso Field Services** solution.
+- The Work Order **AI Skill Config** for the row summary appears in the solution.

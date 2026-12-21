@@ -25,9 +25,9 @@ You'll build this app connected to the Work Order table you created in Lab 3, wi
 
 1. Confirm you are in your **Dev One** environment.
 
-1. In the left navigation, select **+ Create**.
+1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
 
-1. Select **Create from blank** and select **Phone**.
+1. Select **+ New** > **App** > **Canvas app**, then select **Phone**. Creating the app from the solution keeps it solution-aware.
 
 1. Skip any welcome messages that appear.
 
@@ -42,6 +42,9 @@ You'll build this app connected to the Work Order table you created in Lab 3, wi
 1. In the search box, type `Work Order` and select **Work Orders** (`contoso_workorder`).
 
 1. Confirm that **Work Orders** now appears in the data sources list.
+
+   > **Note:**
+   > Because this app was created from the solution, adding its Dataverse data source also associates the app with a solution connection reference.
 
 ## Task 3: Build the request list screen
 
@@ -195,6 +198,9 @@ Now you'll build a Power Automate flow that uses an AI Builder prompt to analyze
 
 1. **Save** the flow, close the designer, and return to the canvas app.
 
+   > **Note:**
+   > The flow is created from the solution-aware canvas app. Its connector connections should use solution connection references.
+
 ## Task 8: Add the Suggest Priority feature to the app
 
 Now you'll wire the flow to the canvas app and display the AI suggestion on screen.
@@ -243,6 +249,8 @@ Now you'll wire the flow to the canvas app and display the AI suggestion on scre
 1. Select the **Save** icon on the top-right corner (or press **Ctrl+S**).
 
 1. Select **Publish** and then **Publish updates** to make the app available to users.
+
+1. In a new tab, open **Solutions** > **Contoso Field Services** and confirm the solution contains **Contoso Technician App**, **SuggestPriorityFlow**, and the connection references used by the app and flow.
 
 > **Note:**
 > Sharing the app with specific users and assigning security roles is covered in a separate module. For now, the app is published and accessible in your environment.

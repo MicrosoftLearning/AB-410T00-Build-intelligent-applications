@@ -99,9 +99,22 @@ Security roles in Dataverse control what records each user can read, create, upd
 > **Note:**
 > The **Organization** scope means the user can access all records in the environment, regardless of who created or owns them. The **User** scope limits access to records the user owns or has been explicitly shared with them.
 
+## Task 3: Add the security roles to the solution
+
+The security roles were created in the environment settings. Add them to the solution so they can be managed and deployed with the rest of the Contoso components.
+
+1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and confirm you are in your **Dev One** environment.
+
+1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
+
+1. Select **Add existing** > **Security** > **Security role**.
+
+1. Select **Contoso Field Technician** and **Contoso Service Manager**, then select **Add**.
+
 ## Verify your work
 
 Before moving on, confirm the following:
 
 - The **Contoso Field Technician** security role exists with User-scoped Read and Write access on the `contoso_workorder` table
 - The **Contoso Service Manager** security role exists with Organization-scoped Create, Read, Write, Delete, Assign, and Share access on the `contoso_workorder` table
+- Both security roles appear in the **Contoso Field Services** solution
