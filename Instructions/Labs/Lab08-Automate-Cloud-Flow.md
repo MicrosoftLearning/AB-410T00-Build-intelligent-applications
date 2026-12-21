@@ -41,24 +41,18 @@ You'll create a cloud flow that runs automatically whenever a new Work Order rec
     - **Table name**: Work Orders
     - **Scope**: Organization
 
-1. Below the **When a row is added, modified or deleted** trigger, select **+** to add an action.
-
-1. Search for `Get a row by ID` and select **Get a row by ID** under **Microsoft Dataverse**.
-
-1. In the **Get a row by ID** action, configure the following settings:
-    - **Table name:** Work Orders
-    - **Row ID:** In **Dynamic content**, search for and select **Work Order** from the **When a row is added,modified or deleted** trigger.
-
-1. Under the **Get a row by ID** action, select **+** to add the next action.
+The trigger includes the Work Order columns, so no additional action is needed to retrieve the Work Order.
 
 ## Task 3: Add a condition to check for an assigned technician
 
 Not all new Work Orders will have a technician assigned yet — some will be unassigned when first created. You'll add a condition so the email only sends when a technician name is present.
 
+1. Below the **When a row is added, modified or deleted** trigger, select **+** to add an action.
+
 1. Search for and select **Condition** (under Control).
 
 1. Configure the condition:
-    - **Value** (left side): Type `/` and select **Insert dynamic content**. Search for and select **Assigned Technician (Value)** from the **Get a row by ID** action.
+    - **Value** (left side): Type `/` and select **Insert dynamic content**. Search for and select **Assigned Technician (Value)** from the **When a row is added, modified or deleted** trigger.
     - **Operator**: is not equal to
     - **Value** (right side): leave blank (empty string)
 
@@ -76,7 +70,7 @@ Not all new Work Orders will have a technician assigned yet — some will be una
 
 1. Configure the action:
     - **Table name**: Users
-    - **Row ID**: Type `/` and select **Insert dynamic content**. Search for and select **Assigned Technician (Value)** from the **Get a row by ID** action.
+    - **Row ID**: Type `/` and select **Insert dynamic content**. Search for and select **Assigned Technician (Value)** from the **When a row is added, modified or deleted** trigger.
 
    > **Note:**
    > This action retrieves the full User record for the assigned technician so you can access their email address in the next step.
@@ -88,9 +82,9 @@ Not all new Work Orders will have a technician assigned yet — some will be una
 1. When prompted, select **Sign in** and sign in with your Administrator email address provided by your Authorized Lab Host. If prompted, accept the permissions. If the sign-in window doesn't appear, check that your pop-up blocker is turned off.
 
 1. Configure the email:
-    - **To**: Select the gear icon above the field and select **Use dynamic content**. Then start typing `/` and select **Insert dynamic content.** Search for and select **Primary Email** from the **Get a row by ID 1** action.
+    - **To**: Select the gear icon above the field and select **Use dynamic content**. Then start typing `/` and select **Insert dynamic content.** Search for and select **Primary Email** from the **Get a row by ID** action.
 
-    - **Subject**: Type `New Work Order Assigned: `, then type `/` and select **Insert dynamic content**. Search for and select **Customer Name** from the **Get a row by ID** action.
+    - **Subject**: Type `New Work Order Assigned: `, then type `/` and select **Insert dynamic content**. Search for and select **Customer Name** from the **When a row is added, modified or deleted** trigger.
 
     - **Body**: Build the following message using a mix of text and dynamic content fields:
 
@@ -109,9 +103,9 @@ Not all new Work Orders will have a technician assigned yet — some will be una
         Contoso Field Services
         ```
 
-        For **Customer Name** and **Issue**, delete the bracket text, then type `/` and select **Insert dynamic content**. Search for and select the matching field from the **Get a row by ID** action.
+        For **Customer Name** and **Issue**, delete the bracket text, then type `/` and select **Insert dynamic content**. Search for and select the matching field from the **When a row is added, modified or deleted** trigger.
         
-        For **Priority**, delete the bracket text, type `/`, select **Insert expression**, and add the following expression: `body('Get_a_row_by_ID')?['contoso_priority@OData.Community.Display.V1.FormattedValue']` to display the priority label instead of the numeric value. Select **Add** to add the expression.
+        For **Priority**, delete the bracket text, type `/`, select **Insert expression**, and add the following expression: `triggerBody()?['contoso_priority@OData.Community.Display.V1.FormattedValue']` to display the priority label instead of the numeric value. Select **Add** to add the expression.
 
 1. Select **Save** in the top toolbar.
 
