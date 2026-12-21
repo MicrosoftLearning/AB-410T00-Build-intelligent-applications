@@ -178,7 +178,7 @@ Dashboards let managers see their most important data at a glance in a single pa
 
 1. Name the dashboard `Service Manager Dashboard`.
 
-   > **Note:** If the designer is blank and doesn't show the List and Chart component icons, you can't complete the dashboard in this designer. Use the existing view and chart in the app instead:
+   > **Note:** The dashboard designer may appear blank because recent browser versions have removed XSLT support that it requires. In Microsoft Edge 147 or later on Windows or macOS, follow the [Microsoft Edge XSLTEnabled policy instructions](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/xsltenabled) to enable XSLT, then restart Edge and reopen the dashboard designer. This is a temporary policy. If you can't apply the policy or the designer is still blank, use the existing view and chart in the app instead:
    >
    > 1. Close the dashboard designer without saving the empty dashboard. Return to the solution, select **Publish all customizations**, and wait for it to complete.
    > 1. Return to the model-driven app designer and select **Work Orders view**. In the right pane, select **Charts**. If **Requests by Priority** is under **Not in this app**, select its ellipsis and then **Add**. Select **Save**.
