@@ -180,7 +180,7 @@ Dashboards let managers see their most important data at a glance in a single pa
 
    > **Note:** If the designer is blank and doesn't show the List and Chart component icons, you can't complete the dashboard in this designer. Use the existing view and chart in the app instead:
    >
-   > 1. Close the dashboard designer without saving the empty dashboard. Return to the solution and select **Publish all customizations**.
+   > 1. Close the dashboard designer without saving the empty dashboard. Return to the solution, select **Publish all customizations**, and wait for it to complete.
    > 1. Return to the model-driven app designer and select **Work Orders view**. In the right pane, select **Charts**. If **Requests by Priority** is under **Not in this app**, select its ellipsis and then **Add**. Select **Save**.
    > 1. Skip the remaining steps in this task and continue to Task 8. You can view the chart alongside a Work Orders view there; this doesn't create a dashboard page.
 
