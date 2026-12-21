@@ -70,7 +70,7 @@ Next, you give the AI a defined role and background context before asking your q
 
 Now you practice controlling the length, format, and audience of the response.
 
-1. Start a new conversation in Copilot by selecting **New chat**.
+1. Start a new conversation in Copilot by selecting **+ New** in the left navigation pane.
 
 1. Enter the following prompt, which adds specific output constraints:
 
@@ -97,7 +97,7 @@ Now you practice controlling the length, format, and audience of the response.
 
 Few-shot prompting gives the AI examples of the style and format you want before asking your real question.
 
-1. Start a new conversation in Copilot by selecting **New chat**.
+1. Start a new conversation in Copilot by selecting **+ New** in the left navigation pane.
 
 1. Enter the following prompt:
 
