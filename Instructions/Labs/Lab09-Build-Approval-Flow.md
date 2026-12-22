@@ -66,9 +66,9 @@ Before configuring the trigger filter, you need to find the integer value that D
 
 1. Select the plus sign underneath the trigger to add an action.
 
-1. Search for and select **Start and wait for an approval** (Approvals connector).
+1. Search for and select **Start and wait for an approval** (Standard approvals connector).
 
-1. When prompted to create a connection, select **Create New** and follow the prompts to sign in and authorize the Approvals connector.
+1. When prompted to create a connection, select **Create New** and follow the prompts to sign in and authorize the Standard approvals connector.
 
 1. Select **Approve/Reject - First to respond** as the approval type.
 
@@ -86,7 +86,7 @@ Before configuring the trigger filter, you need to find the integer value that D
         Please approve to proceed with technician assignment, or reject to return the request to High priority.
         ```
 
-    In **Details**, replace `[Customer Name]` with the **Customer Name** dynamic content and `[Issue Description]` with the **Issue Description** dynamic content. These are placeholders in the message, not the **Item link** or **Item link description** fields.
+    In **Details**, replace `[Customer Name]` with the **Customer Name** dynamic content and `[Issue Description]` with the **Issue Description** dynamic content.
 
 1. Select **Save**.
 
@@ -94,7 +94,7 @@ Before configuring the trigger filter, you need to find the integer value that D
 
 Now you'll add actions for both the approved and rejected paths.
 
-1. Below the **Start and wait for an approval** step, add a new **Condition**:
+1. Below the **Start and wait for an approval** step, add a **Condition**:
     - **Value** (left): Dynamic content **Outcome** from the **Start and wait for an approval** step
     - **Operator**: is equal to
     - **Value** (right): `Approve`
