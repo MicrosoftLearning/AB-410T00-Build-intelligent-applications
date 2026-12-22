@@ -115,17 +115,18 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 The standalone prompt you built in Tasks 1–5 is interactive — an agent runs it on demand and asks questions. Now you'll configure a **row summary** for the Work Order table. A row summary tells Copilot in model-driven apps which fields to use when generating an AI-powered summary of a record, shown automatically when an agent opens a Work Order.
 
-1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and navigate to **Tables** > **Work Order**.
+1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and navigate to **Solutions** > **Contoso Field Services** > **Objects** > **Tables** > **Work Order**.
 
 1. Select **Row summary** in the Customizations section.
 
-1. In **Row summary,** a prompt will open. It will say *Summarize Work Order with*.
+1. In **Row summary**, a prompt will open. It will say *Summarize as a paragraph*..
 
-1. Place your cursor after *with* and select **+ Add data**. Select **Work Order** and add the following fields as Knowledge:
+1. Most fields are added automatically. Review the fields and use **+ Add data** to select **Work Order** and add any missing fields as Knowledge (commonly **Request Status** and **Resolved Date**). Remove any fields not in the following list:
     - Customer Name
     - Issue Description
     - Priority
     - Request Status
+    - Assigned Technician
     - Resolved Date
 
    > **Note:**
@@ -133,7 +134,7 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 
 1. Select **Test**.
 
-1. Select **Apply to main forms.**
+1. Select **Apply**.
 
 ## Task 7: View the row summary in the model-driven app
 
