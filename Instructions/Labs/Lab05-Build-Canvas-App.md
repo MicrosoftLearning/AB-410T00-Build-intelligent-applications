@@ -27,11 +27,16 @@ You'll build this app connected to the Work Order table you created in Lab 3, wi
 
 1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
 
-1. Select **+ New** > **App** > **Canvas app**, then select **Phone**. Creating the app from the solution keeps it solution-aware.
+1. Select **Objects** from the left navigation pane.
+
+1. Select **+ New** > **App** > **Canvas app**, then select **Phone**.
+
+1. In the **App name** field, enter `Contoso Technician App`, then select **Create**.
+
+   > **Note:**
+   > Creating the app from within the solution makes it solution-aware.
 
 1. Skip any welcome messages that appear.
-
-1. Select the **gear** icon in the bottom left corner. Configure the **App name** as `Contoso Technician App`, then select **Close**.
 
 ## Task 2: Connect to the Work Order table
 

@@ -27,6 +27,8 @@ You'll build an approval flow that triggers when a Work Order's priority is set 
 
 1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
 
+1. Select **Objects** from the left navigation pane.
+
 1. Select **+ New** > **Automation** > **Cloud flow** > **Automated**. Creating the flow from the solution makes it solution-aware.
 
 1. Configure the flow:

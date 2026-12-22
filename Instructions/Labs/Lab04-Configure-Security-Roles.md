@@ -107,6 +107,8 @@ The security roles were created in the environment settings. Add them to the sol
 
 1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
 
+1. Select **Objects** from the left navigation pane.
+
 1. Select **Add existing** > **Security** > **Security role**.
 
 1. Select **Contoso Field Technician** and **Contoso Service Manager**, then select **Add**.

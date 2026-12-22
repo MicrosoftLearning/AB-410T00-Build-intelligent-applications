@@ -28,7 +28,7 @@ Both patterns are useful in different situations. The standalone prompt is flexi
 
 1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and sign in with your Microsoft account.
 
-1. Confirm you are in your **Dev One** environment.
+1. Confirm you are in your training environment.
 
 1. In the left navigation, select **AI hub**.
 
@@ -115,7 +115,9 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 1. In Power Apps, select **Solutions** and open **Contoso Field Services**.
 
-1. Select **Add existing** > **AI models** > **AI Builder prompt**.
+1. Select **Objects** from the left navigation pane.
+
+1. Select **Add existing** > **AI Model**.
 
 1. Select **Contoso Service History Assistant**, then select **Add**.
 
@@ -123,7 +125,7 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 The standalone prompt you built in Tasks 1–5 is interactive — an agent runs it on demand and asks questions. Now you'll configure a **row summary** for the Work Order table. A row summary tells Copilot in model-driven apps which fields to use when generating an AI-powered summary of a record, shown automatically when an agent opens a Work Order.
 
-1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com`, confirm you are in your **Dev One** environment, and navigate to **Tables** > **Work Order**.
+1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com`, confirm you are in your training environment, and navigate to **Tables** > **Work Order**.
 
 1. Select **Row summary** in the Customizations section.
 
@@ -148,6 +150,9 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 1. Select **Add existing** > **More** > **Other** > **AI Skill Config**.
 
 1. Select the row for the **Work Order** table, then select **Add**. This adds the row summary prompt configuration to the solution.
+
+> **Note:**
+> If you don't see the **Work Order** row in the list, the row summary configuration might already be in the solution. To verify, open **Objects** in the **Contoso Field Services** solution and confirm that the **AI Skill Config** for the Work Order row summary is listed.
 
 ## Task 7: View the row summary in the model-driven app
 

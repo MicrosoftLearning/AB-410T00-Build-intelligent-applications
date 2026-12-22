@@ -37,9 +37,12 @@ All components you build in this course — tables, apps, flows, and pages — b
     - **Publisher**: Select **Contoso (contoso)**
     - **Version**: `1.0.0.0`
 
-1. The solution opens. Create components from this solution whenever the lab provides that option. For components created elsewhere, the labs show how to add them to this solution.
+1. Verify that the **Contoso Field Services** solution opens.
 
-1. Return to the **Solutions** list, select **Contoso Field Services**, and select **Set preferred solution** on the command bar. This helps keep components you create in the maker portal in this solution by default.
+   > [!TIP]
+   > In later labs, create components from within the **Contoso Field Services** solution whenever possible. If you create a component outside the solution, follow the steps in that lab to add it to the solution.
+
+1. Return to the **Solutions** list, select **Contoso Field Services**, and select **Set preferred solution** on the command bar. Select the solution, and then select **Apply**. This helps keep components you create in the maker portal in this solution by default.
 
 1. Open **Contoso Field Services** again to continue the lab.
 
