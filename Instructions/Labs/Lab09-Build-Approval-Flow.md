@@ -152,7 +152,7 @@ Now you'll add actions for both the approved and rejected paths.
 
 1. In Power Apps, verify that the **Request Status** of the Work Order has been updated to `Assigned`. (You can refresh the form if you don't see it update immediately.)
 
-1. Check the flow's run history and confirm that the status update didn't start another run.
+1. Confirm that the flow ran successfully and did not trigger any unintended runs.
 
 > **Note:**
 > Approval flows pause execution and wait indefinitely for a response. In production, you would typically add a timeout action (using **Run after** settings or a parallel branch with a delay) to handle requests that are never responded to.
