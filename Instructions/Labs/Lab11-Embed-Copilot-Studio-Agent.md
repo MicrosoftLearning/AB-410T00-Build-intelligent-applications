@@ -24,11 +24,21 @@ You also inspect the plan-generated solution and your Contoso solution in Power 
 
 ## Task 1: Open Copilot Studio and check your environment
 
-1. Open [**Copilot Studio**](https://copilotstudio.microsoft.com/) and sign in with the work or school account provided for your lab.
+1. Open [** Microsoft Copilot Studio**](https://copilotstudio.microsoft.com/) at `https://copilotstudio.microsoft.com/` and sign in with the work or school account provided for your lab.
 
 1. Confirm you are in your **Dev One** environment.
 
 1. In a separate tab, open [**Power Apps**](https://make.powerapps.com/), select the same environment, and open **Solutions** > **Contoso Field Services**.
+
+1. In another tab, open the [**Power Platform admin center**](https://admin.powerplatform.microsoft.com/) at `https://admin.powerplatform.microsoft.com/`. Select **Manage** > **Environments** > **Dev One**, and then select **Settings** > **Product** > **Features**.
+
+1. Under **Dataverse search**, make sure **Turn on search indexing to support Dataverse intelligence (Work IQ) in AI and agent experiences** and **Show global search bar in all model driven apps and turn on search indexing to support search-only experiences** are both selected. Select **Save** if you made any changes.
+
+1. Return to the **Contoso Field Services** solution in Power Apps. Open **Objects** > **Tables** > **Work Order** (`contoso_workorder`). Open the table properties and, under **Advanced options**, turn on **Appear in search results** and **Track changes** if they aren't already on. Save the table.
+
+1. In the **Work Order** table, select **Views** and open **Quick Find Active Work Orders**. Under **Find by**, select **Edit find table columns** and add **Customer Name**, **Issue Description**, **Priority**, **Request Status**, and **Assigned Technician** if they aren't already included. Apply the changes, and then save and publish the view.
+
+1. Allow time for the search index to update before testing the agent. If the table or records aren't available after indexing, ask your instructor to check the search configuration and your permissions.
 
 1. Open the **Contoso Service Management** app and inspect the Work Order records. Note a few customer names, priorities, request statuses, and technician assignments so you can check the agent's answers later.
 

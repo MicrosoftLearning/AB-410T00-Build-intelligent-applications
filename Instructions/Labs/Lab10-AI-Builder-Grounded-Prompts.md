@@ -74,7 +74,7 @@ Grounding the prompt in Dataverse data means the AI will base its answers on act
     - Request Status
     - Resolved Date
 
-1. Select **Add**.
+1. Select **Add**, then select **No filter** when prompted to filter knowledge by a column.
 
 > **Note:**
 > Grounding limits the AI's responses to information from your selected data source. This is critical for accuracy in business scenarios — you want the AI to answer based on Contoso's actual data, not make up plausible-sounding answers.
@@ -89,7 +89,7 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 1. Select the input placeholder that appears and rename it from **Text input** to `CustomerName`.
 
-1. Optionally, add sample data to the input by selecting it and entering a test value such as `Fabrikam Industries`. This is used when you test the prompt.
+1. Add sample data to the input by selecting it and entering `Fabrikam Inc`. This is used when you test the prompt.
 
 1. Ensure the end of your prompt instruction reads:
 
@@ -104,9 +104,9 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 1. In the prompt editor, select **Test**.
 
-1. Review the response. The AI should reference any Work Order records linked to Fabrikam Industries and summarize the relevant history.
+1. Review the response. The AI should reference any Work Order records linked to Fabrikam Inc and summarize the relevant history.
 
-1. Test with another customer name by selecting the **CustomerName** input pill, changing the sample data to `Northwind Traders`, and selecting **Test** again.
+1. Test with another customer name by selecting the **CustomerName** input pill, changing the sample data to `Tailwind Traders`, and selecting **Test** again.
 
 > **Note:**
 > The quality of grounded responses depends on how much data exists in the table. In a production environment with hundreds of records, the AI's responses become significantly more useful.
@@ -125,17 +125,18 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 
 The standalone prompt you built in Tasks 1–5 is interactive — an agent runs it on demand and asks questions. Now you'll configure a **row summary** for the Work Order table. A row summary tells Copilot in model-driven apps which fields to use when generating an AI-powered summary of a record, shown automatically when an agent opens a Work Order.
 
-1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com`, confirm you are in your training environment, and navigate to **Tables** > **Work Order**.
+1. Open [**Power Apps**](https://make.powerapps.com) at `https://make.powerapps.com` and navigate to **Solutions** > **Contoso Field Services** > **Objects** > **Tables** > **Work Order**.
 
 1. Select **Row summary** in the Customizations section.
 
-1. In **Row summary,** a prompt will open. It will say *Summarize Work Order with*.
+1. In **Row summary**, a prompt will open. It will say *Summarize as a paragraph*..
 
-1. Place your cursor after *with* and select **+ Add data**. Select **Work Order** and add the following fields as Knowledge:
+1. Most fields are added automatically. Review the fields and use **+ Add data** to select **Work Order** and add any missing fields as Knowledge (commonly **Request Status** and **Resolved Date**). Remove any fields not in the following list:
     - Customer Name
     - Issue Description
     - Priority
     - Request Status
+    - Assigned Technician
     - Resolved Date
 
    > **Note:**
@@ -143,7 +144,7 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 
 1. Select **Test**.
 
-1. Select **Apply to main forms.**
+1. Select **Apply**.
 
 1. Return to **Solutions** > **Contoso Field Services**.
 

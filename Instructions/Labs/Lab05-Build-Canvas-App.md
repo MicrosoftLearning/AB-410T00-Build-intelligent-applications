@@ -75,7 +75,7 @@ Now you'll set up the main screen to display a gallery of Work Orders.
     - **Subtitle**: select `contoso_issuedescription`
     - **Title**: select `contoso_customername`
 
-1. Select **+ Insert** > **Text label** to add a title bar at the top of the screen.
+1. Select **+ Insert** > **Text** to add a title bar at the top of the screen.
 
 1. Set the label **Text** property to `"My Work Orders"` in the formula bar.
 
@@ -94,7 +94,7 @@ Now you'll add a second screen where technicians can view full details and updat
 
 1. Rename the new screen to `DetailScreen` by double-clicking its name in the screens panel.
 
-1. On **DetailScreen**, select **+ Insert** > **Edit form**.
+1. On **DetailScreen**, select **+ Insert** > **Form**.
 
 1. When prompted to connect a data source, select **Work Orders**.
 
@@ -116,12 +116,7 @@ Now you'll add Back and Save buttons so technicians can navigate and submit upda
 
 1. When the button is inserted, notice the formula bar at the top of the screen. The property dropdown on the left side already shows **OnSelect** by default.
 
-1. Before using Copilot, clear any existing content from the formula bar — if there's already a formula there, Copilot will append to it rather than replace it.
-
-1. Select the **Copilot** icon in the formula bar and select **Create a formula (preview)**. This button will navigate back to the previous screen, so type `go back to the previous screen` and press **Enter**. Copilot suggests the formula `Back()`. Select **Apply** to apply it.
-
-   > **Note:**
-   > If Copilot isn't available in your environment, or gives you a response you didn't expect, you can type `Back()` directly in the formula bar.
+1. Replace any existing formula in the formula bar with `Back()`. This button will navigate back to the previous screen.
 
 1. Now set the button label: select the property dropdown and choose **Text**. Type `"Back"` in the formula bar.
 
@@ -150,19 +145,13 @@ Now you'll connect the gallery on the first screen to the detail screen.
 
 1. Now set the **OnSelect** property of **NextArrow**. When a technician taps the arrow on a gallery item, you want the app to navigate to the detail screen for that request with a slide transition. Confirm the property dropdown in the formula bar shows **OnSelect**.
 
-1. Clear any existing content from the formula bar — Copilot appends to whatever is already there.
-
-1. Select the **Copilot** icon and choose **Create a formula (preview)**. Describe what you want — for example, type `navigate to the detail screen with a slide transition` and press **Enter**.
-
-1. Review the formula Copilot suggests. It should be:
+1. Replace any existing formula in the formula bar with:
 
     `Navigate(DetailScreen, ScreenTransition.Cover)`
 
-    If Copilot's suggestion matches, select **Apply**. If it doesn't match exactly, select **Discard**, then type the formula above directly in the formula bar.
-
 1. With the navigation working, you need to pass the selected item to the detail form. Select the **Form** on **DetailScreen**.
 
-1. The **Properties** pane will appear on the right. Select **Advanced.**
+1. The **Properties** pane will appear on the right. Select **Advanced**.
 
 1. Set the **Item** property to:
 
@@ -220,7 +209,7 @@ Now you'll wire the flow to the canvas app and display the AI suggestion on scre
 
 1. Select the **Copilot** button and select **Explain this formula.** You should see that Copilot is aware that the expression will set the Suggested Priority value returned by the flow.
 
-1. Add a **Text label** below the button. In the **Properties** panel, set the **Color** to blue so the AI suggestion stands out on screen. Expand the text label so it spans the whole length of the screen.
+1. Select **+ Insert** > **Text** below the button. In the **Properties** panel, set the **Color** to blue so the AI suggestion stands out on screen. Expand the text label so it spans the whole length of the screen.
 
 1. Set its **Text** property to:
 

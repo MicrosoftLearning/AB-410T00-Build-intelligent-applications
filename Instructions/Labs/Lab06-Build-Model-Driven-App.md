@@ -178,6 +178,31 @@ Dashboards let managers see their most important data at a glance in a single pa
 
 1. Name the dashboard `Service Manager Dashboard`.
 
+    > **Note:**
+    > If the dashboard designer is blank, you can temporarily enable XSLT in Microsoft Edge 147 or later on Windows. This requires administrator access.
+    >
+    > 1. Select **Start**, search for **Command Prompt**, and select **Run as administrator**.
+    > 1. Enter the following command:
+    >
+    >    ```cmd
+    >    reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v XSLTEnabled /t REG_DWORD /d 1 /f
+    >    ```
+    >
+    > 1. Close all Edge windows, and then reopen Edge.
+    > 1. Go to `edge://policy`, select **Reload policies**, and confirm **XSLTEnabled** has a value of **true** and a status of **OK**.
+    > 1. Return to the dashboard designer and check whether the components appear.
+    >
+    > For more information about this temporary policy, see [XSLTEnabled](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/xsltenabled).
+    >
+    > If you can't enable XSLT or the designer is still blank, use the chart alongside the Work Orders view instead:
+    >
+    > 1. Close the dashboard designer without saving.
+    > 1. Return to the solution, select **Publish all customizations**, and wait for it to complete.
+    > 1. Return to the model-driven app designer and select **Work Orders view**.
+    > 1. In the right pane, select **Charts**. If **Requests by Priority** appears under **Not in this app**, select its ellipsis, and then select **Add**.
+    > 1. Select **Save**.
+    > 1. Skip the remaining steps in this task and continue to Task 8. This alternative doesn't create a dashboard page.
+
 1. In the left column component, select the **List** icon (the grid icon in the center of the panel). Configure it and select **Add**:
     - **Record type**: Work Orders
     - **View**: High Priority Work Orders
@@ -220,4 +245,6 @@ Dashboards let managers see their most important data at a glance in a single pa
 
 1. Select **Save & Close** and confirm the new record appears in the **Active Work Orders** view.
 
-1. Select **Service Manager Dashboard.** Your pie chart should have updated to show a Low priority work order.
+1. If you created the dashboard, select **Service Manager Dashboard**. Your pie chart should have updated to show a Low priority work order.
+
+1. If you skipped the dashboard because the designer was blank, stay on the **Active Work Orders** view and select **Show Chart** on the command bar. Select **Requests by Priority** from the system charts. The chart alongside the view should show a Low priority work order.

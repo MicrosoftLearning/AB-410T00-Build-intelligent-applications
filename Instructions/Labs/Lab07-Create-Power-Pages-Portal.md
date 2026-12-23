@@ -13,6 +13,7 @@ In this exercise, you build an external-facing portal using Microsoft Power Page
 
 This exercise should take approximately **60** minutes to complete.
 
+{% raw %}
 > **Warning:**
 > Some portal pages (including **Contact Us** and **Submit a Request**) may display errors after completing this step. This is caused by an erroneous `{% entityform %}` tag in the page HTML that Copilot occasionally generates. If you see errors, follow these steps to fix it:
 >
@@ -29,6 +30,7 @@ This exercise should take approximately **60** minutes to complete.
 > 1. Select **Save** and then **Sync** to apply the change.
 >
 > Repeat for any other pages showing the same error. This issue can affect both **Task 4** and **Task 8**.
+{% endraw %}
 
 ## Scenario
 
