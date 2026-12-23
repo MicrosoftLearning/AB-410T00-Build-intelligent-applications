@@ -24,9 +24,11 @@ You'll create a cloud flow that runs automatically whenever a new Work Order rec
 
 1. Confirm you are in your **Dev One** environment using the environment picker.
 
-1. In the left navigation, select **+ Create**.
+1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
 
-1. Select **Automated cloud flow**.
+1. Select **Objects** from the left navigation pane.
+
+1. Select **+ New** > **Automation** > **Cloud flow** > **Automated**. Creating the flow from the solution makes it solution-aware.
 
 1. In the **Build an automated cloud flow** dialog, configure the following:
     - **Flow name**: `Notify Technician on New Work Order`
@@ -142,3 +144,8 @@ Not all new Work Orders will have a technician assigned yet — some will be una
 
 > **Note:**
 > The run history is your primary debugging tool in Power Automate. Each step shows exactly what data it received and what it returned, making it straightforward to identify where a flow went wrong.
+
+## Verify your work
+
+- **Notify Technician on New Work Order** appears in the **Contoso Field Services** solution.
+- The solution contains the connection references used by the flow.

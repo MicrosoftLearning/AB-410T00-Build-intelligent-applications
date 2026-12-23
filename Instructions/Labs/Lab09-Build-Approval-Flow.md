@@ -23,9 +23,13 @@ You'll build an approval flow that triggers when a Work Order's priority is set 
 
 1. Open [**Power Automate**](https://make.powerautomate.com) at `https://make.powerautomate.com` and sign in with your Microsoft account.
 
-1. Confirm you are in your training environment.
+1. Confirm you are in your **Dev One** environment.
 
-1. In the left navigation, select **+ Create** > **Automated cloud flow**.
+1. In the left navigation, select **Solutions**, then open **Contoso Field Services**.
+
+1. Select **Objects** from the left navigation pane.
+
+1. Select **+ New** > **Automation** > **Cloud flow** > **Automated**. Creating the flow from the solution makes it solution-aware.
 
 1. Configure the flow:
     - **Flow name**: `Critical Request Approval`
@@ -156,3 +160,8 @@ Now you'll add actions for both the approved and rejected paths.
 
 > **Note:**
 > Approval flows pause execution and wait indefinitely for a response. In production, you would typically add a timeout action (using **Run after** settings or a parallel branch with a delay) to handle requests that are never responded to.
+
+## Verify your work
+
+- **Critical Request Approval** appears in the **Contoso Field Services** solution.
+- The solution contains the connection references used by the flow.

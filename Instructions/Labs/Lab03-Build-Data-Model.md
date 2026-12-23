@@ -37,7 +37,17 @@ All components you build in this course — tables, apps, flows, and pages — b
     - **Publisher**: Select **Contoso (contoso)**
     - **Version**: `1.0.0.0`
 
-1. The solution opens. All tables, apps, flows, and pages you create in Labs 3—10 will be added here.
+1. Verify that the **Contoso Field Services** solution opens.
+
+   > [!TIP]
+   > In later labs, create components from within the **Contoso Field Services** solution whenever possible. If you create a component outside the solution, follow the steps in that lab to add it to the solution.
+
+1. Return to the **Solutions** list, select **Contoso Field Services**, and select **Set preferred solution** on the command bar. Select the solution, and then select **Apply**. This helps keep components you create in the maker portal in this solution by default.
+
+1. Open **Contoso Field Services** again to continue the lab.
+
+   > **Note:**
+   > A preferred solution doesn't automatically include every component type. Follow the solution steps in each lab, especially for AI Builder prompts and components created outside the solution.
 
 ## Task 2: Create the Work Order table
 
@@ -157,6 +167,7 @@ You'll need some data in the Work Order table to test the canvas app you build i
 Before moving on, confirm the following:
 
 - The **Contoso Field Services** solution exists in the **Dev One** environment
+- **Contoso Field Services** is set as your preferred solution
 - The **Work Order** table exists with custom columns including Priority (Choice) and Request Status (Choice)
 - A relationship exists between **Work Order** and **User** tables
 - The **Priority** column has the choices: Low, Normal, High, Critical

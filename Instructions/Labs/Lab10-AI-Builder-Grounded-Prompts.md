@@ -111,6 +111,16 @@ Input variables let you pass dynamic values into the prompt at runtime — for e
 > **Note:**
 > The quality of grounded responses depends on how much data exists in the table. In a production environment with hundreds of records, the AI's responses become significantly more useful.
 
+## Add the prompt to the solution
+
+1. In Power Apps, select **Solutions** and open **Contoso Field Services**.
+
+1. Select **Objects** from the left navigation pane.
+
+1. Select **Add existing** > **AI Model**.
+
+1. Select **Contoso Service History Assistant**, then select **Add**.
+
 ## Task 6: Configure a row summary for the Work Order table
 
 The standalone prompt you built in Tasks 1–5 is interactive — an agent runs it on demand and asks questions. Now you'll configure a **row summary** for the Work Order table. A row summary tells Copilot in model-driven apps which fields to use when generating an AI-powered summary of a record, shown automatically when an agent opens a Work Order.
@@ -136,6 +146,15 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 
 1. Select **Apply**.
 
+1. Return to **Solutions** > **Contoso Field Services**.
+
+1. Select **Add existing** > **More** > **Other** > **AI Skill Config**.
+
+1. Select the row for the **Work Order** table, then select **Add**. This adds the row summary prompt configuration to the solution.
+
+> **Note:**
+> If you don't see the **Work Order** row in the list, the row summary configuration might already be in the solution. To verify, open **Objects** in the **Contoso Field Services** solution and confirm that the **AI Skill Config** for the Work Order row summary is listed.
+
 ## Task 7: View the row summary in the model-driven app
 
 1. Open the **Contoso Service Management** model-driven app.
@@ -143,3 +162,8 @@ The standalone prompt you built in Tasks 1–5 is interactive — an agent runs 
 1. Navigate to a **Work Order** record that has values in the **Customer Name**, **Issue Description**, **Priority**, and **Request Status** fields.
 
 1. Copilot displays an AI-generated summary of the record based on the columns you configured. The summary updates each time you open a record with no manual action required from the agent.
+
+## Verify your work
+
+- **Contoso Service History Assistant** appears in the **Contoso Field Services** solution.
+- The Work Order **AI Skill Config** for the row summary appears in the solution.
